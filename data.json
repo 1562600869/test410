@@ -1,0 +1,114 @@
+{
+  "bootcamps": [
+    {
+      "id": "20260519214706109029",
+      "name": "算法精英训练营",
+      "cycle_weeks": 4,
+      "target_audience": "有编程基础的学员",
+      "fee": 9900,
+      "max_students": 2,
+      "status": "pending",
+      "students": [
+        {
+          "student_id": "20260519214947828118",
+          "paid": true,
+          "amount_paid": 9900,
+          "enrolled_at": "2026-05-19T21:49:47.828144"
+        },
+        {
+          "student_id": "20260519214947882260",
+          "paid": true,
+          "amount_paid": 9900,
+          "enrolled_at": "2026-05-19T21:49:47.882282"
+        }
+      ],
+      "waitlist": [],
+      "weeks": [
+        {
+          "week_number": 1,
+          "tasks": [],
+          "published": false,
+          "start_date": "2026-05-19T21:47:06.109023"
+        },
+        {
+          "week_number": 2,
+          "tasks": [],
+          "published": false,
+          "start_date": "2026-05-26T21:47:06.109023"
+        },
+        {
+          "week_number": 3,
+          "tasks": [],
+          "published": false,
+          "start_date": "2026-06-02T21:47:06.109023"
+        },
+        {
+          "week_number": 4,
+          "tasks": [],
+          "published": false,
+          "start_date": "2026-06-09T21:47:06.109023"
+        }
+      ],
+      "created_at": "2026-05-19T21:47:06.109023"
+    }
+  ],
+  "students": [
+    {
+      "id": "20260519214932174369",
+      "name": "学员A",
+      "email": "a@test.com",
+      "created_at": "2026-05-19T21:49:32.174398"
+    },
+    {
+      "id": "20260519214947828118",
+      "name": "学员B",
+      "email": "b@test.com",
+      "created_at": "2026-05-19T21:49:47.828140"
+    },
+    {
+      "id": "20260519214947882260",
+      "name": "学员C",
+      "email": "c@test.com",
+      "created_at": "2026-05-19T21:49:47.882279"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "20260519215028511432",
+      "bootcamp_id": "20260519214706109029",
+      "student_id": "20260519214947828118",
+      "week_number": 1,
+      "screenshot_url": "",
+      "code_url": "",
+      "notes": "完成了所有题目",
+      "score": 95,
+      "feedback": "非常优秀！",
+      "submitted_at": "2026-05-19T21:50:28.511450",
+      "graded_at": "2026-05-19T21:51:13.507930"
+    },
+    {
+      "id": "20260519215028522120",
+      "bootcamp_id": "20260519214706109029",
+      "student_id": "20260519214947882260",
+      "week_number": 1,
+      "screenshot_url": "",
+      "code_url": "",
+      "notes": "完成了部分题目",
+      "score": 75,
+      "feedback": "继续加油！",
+      "submitted_at": "2026-05-19T21:50:28.522143",
+      "graded_at": "2026-05-19T21:51:13.518451"
+    }
+  ],
+  "certificates": [],
+  "refunds": [
+    {
+      "id": "20260519214957533169",
+      "bootcamp_id": "20260519214706109029",
+      "student_id": "20260519214932174369",
+      "amount": 9900,
+      "reason": "个人原因",
+      "processed_at": "2026-05-19T21:49:57.533194"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竞技编程训练营管理系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>🏆 竞技编程训练营管理系统</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="bootcamps">训练营管理</button>
+                <button class="tab-btn" data-tab="students">学员管理</button>
+                <button class="tab-btn" data-tab="tasks">任务发布</button>
+                <button class="tab-btn" data-tab="submissions">提交管理</button>
+                <button class="tab-btn" data-tab="leaderboard">排行榜</button>
+                <button class="tab-btn" data-tab="certificates">证书管理</button>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section id="bootcamps" class="tab-content active">
+                <div class="panel">
+                    <h2>创建训练营</h2>
+                    <form id="bootcamp-form" class="form">
+                        <div class="form-row">
+                            <label>名称: <input type="text" name="name" required></label>
+                            <label>周期(周): <input type="number" name="cycle_weeks" min="1" required></label>
+                        </div>
+                        <div class="form-row">
+                            <label>目标人群: <input type="text" name="target_audience" required></label>
+                            <label>费用(分): <input type="number" name="fee" min="0" required></label>
+                        </div>
+                        <div class="form-row">
+                            <label>最大人数: <input type="number" name="max_students" value="30" min="1"></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">创建训练营</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>训练营列表</h2>
+                    <div id="bootcamp-list" class="card-list"></div>
+                </div>
+            </section>
+
+            <section id="students" class="tab-content">
+                <div class="panel">
+                    <h2>学员报名</h2>
+                    <form id="enroll-form" class="form">
+                        <div class="form-row">
+                            <label>选择训练营:
+                                <select name="bootcamp_id" id="enroll-bootcamp" required></select>
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <label>姓名: <input type="text" name="name" required></label>
+                            <label>邮箱: <input type="email" name="email" required></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">报名缴费</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>退款申请</h2>
+                    <form id="refund-form" class="form">
+                        <div class="form-row">
+                            <label>选择训练营:
+                                <select name="bootcamp_id" id="refund-bootcamp" required></select>
+                            </label>
+                            <label>学员ID: <input type="text" name="student_id" required></label>
+                        </div>
+                        <div class="form-row">
+                            <label>退款原因: <input type="text" name="reason"></label>
+                        </div>
+                        <button type="submit" class="btn btn-warning">申请退款</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>学员列表</h2>
+                    <div id="student-list" class="card-list"></div>
+                </div>
+            </section>
+
+            <section id="tasks" class="tab-content">
+                <div class="panel">
+                    <h2>发布任务</h2>
+                    <form id="task-form" class="form">
+                        <div class="form-row">
+                            <label>选择训练营:
+                                <select name="bootcamp_id" id="task-bootcamp" required></select>
+                            </label>
+                            <label>周数:
+                                <select name="week_number" id="task-week" required></select>
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <label>类型:
+                                <select name="type" required>
+                                    <option value="problem">编程题</option>
+                                    <option value="reading">阅读材料</option>
+                                    <option value="video">视频教程</option>
+                                </select>
+                            </label>
+                            <label>标题: <input type="text" name="title" required></label>
+                        </div>
+                        <div class="form-row">
+                            <label>内容/描述: <textarea name="content" rows="3"></textarea></label>
+                        </div>
+                        <div class="form-row">
+                            <label>链接URL: <input type="url" name="url"></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">发布任务</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>任务列表</h2>
+                    <div id="task-list" class="card-list"></div>
+                </div>
+            </section>
+
+            <section id="submissions" class="tab-content">
+                <div class="panel">
+                    <h2>提交作业</h2>
+                    <form id="submission-form" class="form">
+                        <div class="form-row">
+                            <label>选择训练营:
+                                <select name="bootcamp_id" id="submission-bootcamp" required></select>
+                            </label>
+                            <label>周数:
+                                <select name="week_number" id="submission-week" required></select>
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <label>学员ID: <input type="text" name="student_id" required></label>
+                        </div>
+                        <div class="form-row">
+                            <label>截图URL: <input type="url" name="screenshot_url"></label>
+                            <label>代码链接: <input type="url" name="code_url"></label>
+                        </div>
+                        <div class="form-row">
+                            <label>文字说明: <textarea name="notes" rows="3"></textarea></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">提交作业</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>提交列表 & 打分</h2>
+                    <div class="form-row">
+                        <label>筛选训练营:
+                            <select id="filter-bootcamp">
+                                <option value="">全部</option>
+                            </select>
+                        </label>
+                        <label>筛选周数:
+                            <select id="filter-week">
+                                <option value="">全部</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="submission-list" class="card-list"></div>
+                </div>
+            </section>
+
+            <section id="leaderboard" class="tab-content">
+                <div class="panel">
+                    <h2>排行榜</h2>
+                    <div class="form-row">
+                        <label>选择训练营:
+                            <select id="leaderboard-bootcamp">
+                                <option value="">全部</option>
+                            </select>
+                        </label>
+                        <label>筛选周数:
+                            <select id="leaderboard-week">
+                                <option value="">全部周</option>
+                            </select>
+                        </label>
+                        <button id="refresh-leaderboard" class="btn">刷新</button>
+                    </div>
+                    <div id="leaderboard-content"></div>
+                </div>
+            </section>
+
+            <section id="certificates" class="tab-content">
+                <div class="panel">
+                    <h2>生成证书</h2>
+                    <form id="certificate-form" class="form">
+                        <div class="form-row">
+                            <label>选择训练营:
+                                <select name="bootcamp_id" id="certificate-bootcamp" required></select>
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <label>学员ID: <input type="text" name="student_id" required></label>
+                            <label>学员姓名: <input type="text" name="student_name" required></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">生成证书</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>证书列表</h2>
+                    <div id="certificate-list" class="card-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
